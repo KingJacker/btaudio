@@ -382,3 +382,12 @@ Also collect: photo of module label, photo of fitted board, phone screenshot (co
 - Waiting for EBYTE's answer. If none within ~1 week: open a new ticket via the EBYTE website support form, referencing the thread;
   optionally message the AliExpress seller (order ref. 3072877780089435).
 - Meanwhile: order CH341A + 1.8 V adapter kit; do not connect module #3 to Qualcomm tools before a verified flash backup.
+
+### 2026-12-19 — Email to EBYTE contact
+
+- 2026-12-15: LaTeX version of the report built with tectonic on gamma (btaudio/EBYTE_REPORT.tex → btaudio/EBYTE_REPORT.pdf, 3 pages);
+  committed in dc1dd48.
+- EBYTE support named Jiang Xin as direct contact. Short email sent to Jiang Xin, with the report PDF attached
+  (module SN S5203841S00017, order ref. 3072877780089435).
+- Asks: replacement modules or the correct (I2S) firmware · factory flash image for modules #1/#2 · I2S settings of the (I2S) firmware.
+- Waiting for the answer.
