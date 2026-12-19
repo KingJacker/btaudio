@@ -1,0 +1,147 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[margin=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{parskip}
+
+\graphicspath{{../imgs/bringup/}}
+\captionsetup{font=small,labelfont=bf}
+\setlist{nosep,topsep=2pt}
+\emergencystretch=3em
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries EWM104-BT5125 ``Version: I'' (I2S)\\[2pt]
+  Audio on analog SPK pins, I2S pins inactive}\\[6pt]
+  {\normalsize Wrong firmware? --- Measurement report}\\[4pt]
+  {\small Dan Heller \quad·\quad 15 December 2026}
+\end{center}
+
+\vspace{4pt}
+\hrule
+\vspace{10pt}
+
+Dear EBYTE support,
+
+following up on our previous conversation: we have now measured the module with an oscilloscope.
+The results show that the module labelled \textbf{``Version: I''} does \textbf{not} output audio on
+the I2S interface. Instead, the audio appears on the analog differential outputs (SPK pins), which
+is the behaviour of the \textbf{(DAC)} version.
+
+\section*{Module}
+
+\begin{itemize}
+  \item Marking: EWM104-BT5125 · \textbf{Version: I} · Manufacturer: EBYTE\\
+        \textbf{SN: S5203841S00017}
+  \item Order: AliExpress, CDEBYTE IoT Module Store, ref.\ number \textbf{3072877780089435},
+        placed 20 May 2026, 3 × EWM104-BT5125(I2S)
+\end{itemize}
+
+\section*{Test setup}
+
+\begin{itemize}
+  \item Custom carrier board: EWM104-BT5125 → I2S → TI PCM5102A (same DAC as on your EWT104-DA10
+        board)
+  \item VBAT = 3.8\,V from a lab power supply; VDD\_PADS1 / VDD\_PADS3\_7 = 3.3\,V
+  \item Module powered on with SYS\_CTRL, paired with an Android phone (A2DP ``Media audio'')
+  \item Test signal: 1\,kHz sine, 0\,dBFS, phone volume at maximum
+  \item Oscilloscope: Tektronix TBS1104, probes ×10, ground at board GND
+\end{itemize}
+
+The module works normally: it boots, pairs, plays, and the LEDs follow play/pause.
+
+\clearpage
+\section*{Key evidence --- one capture, same moment}
+
+\textbf{CH4 (green): pin 37 (SPK-LP), 1\,kHz sine. CH1: pin 3 (I2S\_SDATA), CH2: pin 4
+(I2S\_LRCK), CH3: pin 5 (I2S\_SCK) --- all flat.} Captured simultaneously during A2DP playback
+(1\,ms/div).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{scope_simultaneous_spk_vs_i2s.jpg}
+  \caption{SPK output (CH4) vs.\ I2S pins (CH1--CH3), captured simultaneously.}
+\end{figure}
+
+\section*{Measurement 1 --- analog SPK outputs (pins 37 / 36)}
+
+Clean \textbf{1.000\,kHz sine} on SPK-LP (37) and SPK-LN (36): about 1.5\,Vpp differential
+(CH1−CH2), about 0.7\,Vpp on each pin.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{scope_spk_L_37-36_math.jpg}
+    \caption{SPK pins 37/36, CH1−CH2.}
+  \end{minipage}\hfill
+  \begin{minipage}{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{scope_spk_L_37-36_channels.jpg}
+    \caption{SPK pins 37/36, single channels.}
+  \end{minipage}
+\end{figure}
+
+\section*{Measurement 2 --- I2S pins (3, 4, 5, 6) during the same playback}
+
+All four pins are flat, at 100\,mV/div and 1\,µs/div with Auto trigger: \textbf{no clocks, no
+data.}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{cll}
+    \toprule
+    Pin & Function & Result \\
+    \midrule
+    3 & I2S\_SDATA & flat, \textasciitilde0\,V \\
+    4 & I2S\_LRCK & flat, \textasciitilde0\,V \\
+    5 & I2S\_SCK (bit clock) & flat, \textasciitilde0\,V \\
+    6 & I2S\_MCLK & flat, \textasciitilde0\,V \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.45\textwidth]{scope_i2s_pads3-6_flat_playing.jpg}
+  \caption{I2S pins 3--6 during playback.}
+\end{figure}
+
+With a 100\,kΩ pull-up to 3.3\,V, pin 4 (LRCK) rises to 3.0\,V. The pin is a
+\textbf{high-impedance input}; it is not driven by the module.
+
+\section*{Conclusion}
+
+During A2DP playback, the module outputs audio on the analog SPK outputs and leaves the I2S pins
+inactive (high impedance). Your EWT104-DA10 manual states that the (I2S) version plays out of the
+box through the PCM5102A at I2S\_OUT, which requires the module to be \textbf{I2S master}. Our
+module does not do this. We believe it carries the \textbf{(DAC) firmware} although it is labelled
+\textbf{Version: I}.
+
+\section*{Requests}
+
+\begin{enumerate}
+  \item Please check the firmware loaded on modules from this order (ref.\ 3072877780089435,
+        SN S5203841S00017).
+  \item Please send replacement modules with verified \textbf{I2S master} firmware, \textbf{or}
+        provide the correct (I2S) factory firmware image.
+  \item Two further modules from the same order stopped booting after being connected over USB to
+        the Qualcomm configuration tools: the 1.8\,V rail comes up, but no LEDs, no USB enumeration
+        and no Bluetooth. We can program the on-module SPI flash (Macronix MX25U3232F) directly.
+        Can you provide the factory (I2S) flash image so that we can restore them?
+  \item Please confirm the I2S parameters of the (I2S) firmware: master/slave, sample rate, word
+        length, format (I2S / left-justified), and whether MCLK is output.
+\end{enumerate}
+
+Thank you. We can provide further measurements if needed.
+
+Best regards,\\
+Dan Heller
+
+\end{document}
