@@ -391,3 +391,11 @@ Also collect: photo of module label, photo of fitted board, phone screenshot (co
   (module SN S5203841S00017, order ref. 3072877780089435).
 - Asks: replacement modules or the correct (I2S) firmware · factory flash image for modules #1/#2 · I2S settings of the (I2S) firmware.
 - Waiting for the answer.
+
+### 2026-12-22 — EBYTE reply (Xin)
+
+- EBYTE engineers **confirm a defect in the product** that the user cannot fix; only a factory repair would fix it.
+- They will not pay return shipping. Offered: **3 new EWM104-BT5125(I2S) modules added free to our next order**, or a **refund**
+  through AliExpress after-sales.
+- Not answered: cause (wrong firmware?), factory (I2S) flash image for modules #1/#2, I2S settings (master/slave, rate, format, MCLK).
+- Decision pending: refund, or free modules with a new order (only if they test I2S output before shipping).
