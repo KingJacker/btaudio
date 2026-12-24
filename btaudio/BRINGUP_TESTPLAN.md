@@ -408,3 +408,5 @@ Also collect: photo of module label, photo of fitted board, phone screenshot (co
 - Plan: order 1 × EWM104-BT5125(I2S) → 4 modules for the 4 unpopulated PCBs. Check I2S output on the first module before populating the rest.
 - Restore #1/#2: read the flash of a known-good new module with the CH341A + 1.8 V adapter (two reads, compare sha256) and write it to #1/#2.
   Might fail if the flash image is encrypted with a key unique to each chip. A copied image may also duplicate the BT address.
+- 2026-12-24: New order for 1 × EWM104-BT5125(I2S) placed; store messaged via AliExpress chat to add the 3 free modules.
+  Waiting for delivery. On arrival: count modules (expect 4) before confirming receipt.
