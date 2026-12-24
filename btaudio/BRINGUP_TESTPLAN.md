@@ -399,3 +399,12 @@ Also collect: photo of module label, photo of fitted board, phone screenshot (co
   through AliExpress after-sales.
 - Not answered: cause (wrong firmware?), factory (I2S) flash image for modules #1/#2, I2S settings (master/slave, rate, format, MCLK).
 - Decision pending: refund, or free modules with a new order (only if they test I2S output before shipping).
+
+### 2026-12-23 — EBYTE confirms free-module arrangement
+
+- Accepted the 3 free modules. Process: place a new order in the AliExpress store, then message the store (AliExpress chat)
+  with the order number so they add a note to the order to include the 3 modules.
+- **Factory firmware image refused** ("our engineers do not provide this firmware").
+- Plan: order 1 × EWM104-BT5125(I2S) → 4 modules for the 4 unpopulated PCBs. Check I2S output on the first module before populating the rest.
+- Restore #1/#2: read the flash of a known-good new module with the CH341A + 1.8 V adapter (two reads, compare sha256) and write it to #1/#2.
+  Might fail if the flash image is encrypted with a key unique to each chip. A copied image may also duplicate the BT address.
